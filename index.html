@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Just Show Up</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Just Show Up">
+<meta name="theme-color" content="#dff0f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17242b" media="(prefers-color-scheme: dark)">
+<style>
+@font-face{font-family:"Barlow";font-weight:400;font-display:swap;src:url(fonts/barlow-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow";font-weight:500;font-display:swap;src:url(fonts/barlow-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow";font-weight:600;font-display:swap;src:url(fonts/barlow-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:600;font-display:swap;src:url(fonts/barlow-condensed-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:700;font-display:swap;src:url(fonts/barlow-condensed-latin-700-normal.woff2) format("woff2")}
+</style>
+<style>
+/* VOICE everyday, encouraging, exact about times
+   IDEA a running track seen from above: each day of the week is a lane, sleep is the finish
+   PICTURE the seven lanes, filled by work, travel, activity, home time and sleep
+   COLOUR pale meadow and sky, leaf green, sunflower for activities, dusk blue for sleep
+   TYPE Barlow Condensed (bib numbers) + Barlow
+   LAYOUT track across the top, chosen day and what still fits below; one column on a phone */
+:root{color-scheme:light dark;--bg:light-dark(#fbfdfc,#101614);--ink:light-dark(#18231f,#e8f0ed);--mute:light-dark(#54665f,#a1b3ac);--line:light-dark(#d9e4df,#2a3833);--soft:light-dark(#edf4f1,#1a2420);
+--track:light-dark(#4a7a4c,#3d6841);--act:light-dark(#3c6a3f,#a3d19b);--top:light-dark(#e4f1dc,#1b2a20);--top2:light-dark(#dff0f7,#17242b);--rule:light-dark(#fff,#3a4f40);--cell:light-dark(#f3f9ee,#203127);--night:light-dark(#7c9dc0,#48658a);--sky:light-dark(#dfeff6,#1d3340);--bib:light-dark(#f3bd45,#e2b04a);--h1:light-dark(#c3dfb4,#253b2b);--h2:light-dark(#a5cc95,#2f4b35);--h3:light-dark(#83b378,#3a5c3f);--ok:light-dark(#1f7a3d,#74d08d);--mid:light-dark(#8a5a00,#f0bd55);--bad:light-dark(#a3443a,#f0a096)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,42px)}h2{font-size:clamp(27px,4vw,34px)}h3{font-size:22px}
+.wrap{max-width:1160px;margin:0 auto}.mute{color:var(--mute);font-size:14.5px}p{margin:0}
+button,input,select{font:inherit;min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 13px}
+button{cursor:pointer;font-weight:600}button:hover{border-color:currentColor}button:disabled{opacity:.45;cursor:default}
+input[type=checkbox]{min-height:0;width:20px;height:20px;accent-color:var(--track)}
+:focus-visible{outline:3px solid var(--bib);outline-offset:2px;box-shadow:0 0 0 2px #18231f}
+.pri{background:var(--track);color:#fff;border-color:var(--track)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.top{background:linear-gradient(var(--top2),var(--top) 70%);color:var(--ink);padding:20px max(4vw,16px) 0}.hills{display:block;width:calc(100% + 2*max(4vw,16px));height:64px;margin:10px calc(-1*max(4vw,16px)) 0}
+.head{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.top button.n{background:var(--cell);border-color:var(--h2)}
+.ttl{flex:1 1 320px}#why{margin-top:5px;font-size:17px;font-weight:500;line-height:1.35;max-width:34em}
+#range{font-weight:600;min-width:8.5em;text-align:center}
+.lanes{border-top:2px solid var(--rule)}
+.lane{display:grid;grid-template-columns:52px minmax(0,1fr) 62px;gap:12px;align-items:center;width:100%;text-align:left;background:none;border:0;border-bottom:2px solid var(--rule);border-radius:0;color:var(--ink);padding:6px 8px;font-weight:500;min-height:54px}
+.lane:hover{background:color-mix(in srgb,var(--h1) 35%,transparent)}.lane[aria-pressed=true]{background:var(--h1)}
+.lane .d{line-height:1.05;font-size:14px}.lane .d b{display:block;font-size:27px}
+.lane .s{text-align:right;line-height:1.1;font-size:13px}.lane .s b{display:block;font-size:21px;white-space:nowrap}
+.lane .s.late b{background:var(--bg);color:var(--bad);border-radius:4px;padding:1px 5px;display:inline-block}
+.lane .t{font-size:14.5px;line-height:1.3;margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar{position:relative;display:block;height:15px;background:var(--cell);border-radius:8px;overflow:hidden}
+.bar i{position:absolute;top:0;bottom:0}
+.k-work{background:light-dark(#a9bfa5,#56705a)}.k-go{background:repeating-linear-gradient(115deg,var(--act) 0 2px,transparent 2px 5px)}.k-act{background:var(--bib)}.k-home{background:light-dark(#e3c7a3,#8d7455)}.k-zz{background:var(--night)}
+.axis{display:grid;grid-template-columns:52px minmax(0,1fr) 62px;gap:12px;padding:4px 8px;font-size:13px}
+.axis div{position:relative;height:18px}.axis div span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.key{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13.5px;margin-top:6px;padding-left:8px}.key i{display:inline-block;width:20px;height:11px;border-radius:2px;margin-right:6px}
+.month{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;background:var(--rule);border:2px solid var(--rule)}
+.month>*{background:var(--cell);border:0;border-radius:0;color:var(--ink);padding:6px;min-height:78px;text-align:left;display:flex;flex-direction:column;gap:3px;font-size:13px;font-weight:500;line-height:1.2}
+.month .h{min-height:0;font-weight:600}.month button[aria-pressed=true]{background:var(--h1)}.month button b{font-size:20px}
+.month .c{display:block;background:var(--bib);color:#18231f;border-radius:3px;padding:1px 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}.month .c.done{background:var(--track);color:#fff}.month .now b{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:600px){.lane,.axis{grid-template-columns:38px minmax(0,1fr) 56px;gap:8px;padding-inline:2px}.lane .t{font-size:13.5px}.month>*{min-height:60px;padding:4px}.month .c{font-size:0;height:9px;padding:0;width:100%}.key{padding-left:2px}.head .row{gap:6px}.top button.n{padding:0 10px}#range{min-width:0;font-size:15px}}
+</style>
+<header class="top"><div class="wrap">
+  <div class="head"><div class="ttl"><h1>Just Show Up</h1><p id="why"></p></div>
+    <div class="row"><button class="n" id="prev" aria-label="Previous">‹</button><span id="range"></span><button class="n" id="next" aria-label="Next">›</button><button class="n" id="now">Today</button><button class="n" id="mode">Month</button></div></div>
+  <div id="cal"></div>
+</div><svg class="hills" viewBox="0 0 1200 64" preserveAspectRatio="none" aria-hidden="true"><path fill="var(--h1)" d="M0 34Q170 0 380 26T760 18T1200 22V64H0Z"/><path fill="var(--h2)" d="M0 50Q220 18 470 42T900 34T1200 46V64H0Z"/><path fill="var(--h3)" d="M0 58Q300 40 620 56T1200 54V64H0Z"/></svg></header>
+
+<style>
+.tabs{border-bottom:1px solid var(--line);padding:8px max(4vw,16px)}
+.tabs button{border-color:transparent;background:none}.tabs button[aria-selected=true]{background:var(--soft);color:var(--act)}
+main{padding:22px 0 90px;width:calc(100% - 2*max(4vw,16px))}
+.two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px 44px;align-items:start}
+.stack{display:grid;gap:22px;align-content:start}
+.verdict{margin-top:6px;font-size:17px}.ok{color:var(--ok)}.mid{color:var(--mid)}.bad{color:var(--bad)}
+.steps{list-style:none;margin:10px 0 0;padding:0}
+.steps>li{display:grid;grid-template-columns:102px minmax(0,1fr);gap:12px;padding:9px 0;border-top:1px solid var(--line)}
+.steps .num{font-size:23px;white-space:nowrap}
+.steps .a{background:var(--soft);margin-inline:-10px;padding:12px 10px;border-radius:8px;border-top-color:transparent}
+.steps .row{margin-top:8px}.steps select,.steps input{width:auto}
+.done{background:var(--ok);color:var(--bg);border-color:var(--ok)}
+.warn{border:1px solid var(--bad);border-radius:8px;padding:10px 12px;margin-top:10px}
+.opt{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.opt b{font-size:17px}.fact{background:var(--sky);border-radius:12px;padding:18px}.fact p{margin:8px 0 12px;font-size:17px}.fact button{background:var(--bg);border-color:var(--night)}.fact button.pri{background:var(--track);border-color:var(--track)}
+a{color:var(--act)}a.gc{display:inline-block;padding:8px 0;font-weight:600;font-size:15px}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.steps>li{grid-template-columns:76px minmax(0,1fr);gap:10px}.steps .num{font-size:18px;line-height:1.35}.steps button{padding:0 11px}}
+</style>
+<nav class="tabs"><div class="wrap row" role="tablist"><button role="tab" data-tab="plan">Day plan</button><button role="tab" data-tab="prog">Progress</button><button role="tab" data-tab="set">My times</button></div></nav>
+<main class="wrap">
+<section id="plan" class="two">
+  <div class="stack">
+    <div><h2 id="dTitle"></h2><p class="verdict" id="verdict"></p><button id="lazy" style="margin-top:12px" aria-expanded="false" aria-controls="pep">I don't feel like it today</button>
+     <div id="pep" class="fact" style="margin-top:12px" hidden><h3 id="pepH"></h3><p id="pepT"></p><div class="row"><button id="pepGo" class="pri">Okay, I'm going</button><button id="pepTen">Just 10 minutes</button><button id="pepMore">Remind me again</button></div></div></div>
+    <div id="outBox"><h3>What time are you out of work?</h3><div class="row" style="margin-top:8px" id="outs"></div></div>
+    <div><h3>Your day</h3><ul class="steps" id="steps"></ul></div>
+  </div>
+  <div class="stack">
+    <div class="fact"><h3>Did you know?</h3><p id="fact"></p><button id="moreFact">Another fact</button></div>
+    <div><h3 id="fitH">What still fits</h3><p class="mute" id="fitSub"></p><div id="fit" style="margin-top:8px"></div></div>
+    <div><h3>How long did you sleep last night?</h3><div class="row" style="margin-top:8px" id="slept"></div></div>
+  </div>
+</section>
+
+<style>
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin:16px 0 28px}.tiles .num{font-size:44px;display:block}
+.wk{display:grid;grid-template-columns:62px minmax(0,1fr) 64px;gap:10px;align-items:center;padding:5px 0}.wk .tr{position:relative;height:20px;background:var(--soft);border-radius:3px}.wk .tr i{display:block;height:100%;background:var(--track);border-radius:3px}.wk .tr u{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink)}.wk span:last-child{text-align:right;white-space:nowrap}
+.f{display:grid;grid-template-columns:minmax(0,1fr) 132px;gap:10px;align-items:center;padding:7px 0;border-top:1px solid var(--line)}.f input{width:100%}
+.ac{border-top:1px solid var(--line);padding:12px 0}.ac .g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}.ac label{font-size:13.5px;color:var(--mute);display:flex;flex-direction:column;justify-content:flex-end}.ac input{width:100%;font-size:16px;color:var(--ink)}.ac .x{flex:none}.ac .nm{flex:1;font-weight:600}
+textarea{width:100%;font:16px/1.4 Barlow,system-ui,sans-serif;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);padding:10px 13px;margin:10px 0 6px;display:block}.fl{display:inline-flex;align-items:center;min-height:44px;border:1px solid var(--line);border-radius:8px;padding:0 13px;font-weight:600;cursor:pointer;position:relative}.fl input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}.fl:focus-within{outline:3px solid var(--bib)}
+#toast{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);width:min(500px,calc(100% - 24px));background:var(--sky);color:var(--ink);border:1px solid var(--night);box-shadow:0 4px 14px rgba(20,40,30,.18);border-radius:12px;padding:14px 16px;z-index:9}#toast button{background:var(--bg);border-color:var(--night);margin-top:10px}
+@media(max-width:600px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section id="prog" hidden><h2 id="pH"></h2><div class="tiles" id="tiles"></div>
+  <div class="two"><div><h3>Active minutes per week</h3><p class="mute" id="goalNote"></p><div id="weeks" style="margin-top:10px"></div></div><div><h3 id="byH">By activity</h3><div id="by" style="margin-top:10px"></div></div></div></section>
+<section id="set" class="two" hidden>
+  <div><h3>My usual times</h3><p class="mute" style="margin:4px 0 10px">Wake-up, commute and home time are my guesses. Set yours so the sleep check is right.</p><div id="fields"></div></div>
+  <div><h3>My activities</h3><p class="mute" style="margin:4px 0 10px">"Get there" is door to door from work, including changing clothes.</p><div id="acts"></div><button id="addAct" style="margin-top:10px">Add an activity</button>
+  <h3 style="margin-top:30px">Back up or move my data</h3><p class="mute" style="margin:4px 0 10px">Copy a backup here, then paste it into the planner on another phone. Restoring replaces what is on that phone.</p>
+  <div class="row"><button id="bkCopy">Copy backup</button><button id="bkDl" hidden>Download backup</button><label class="fl" id="bkFl">Open a backup file<input type="file" id="bkFile" accept=".json,application/json"></label></div>
+  <textarea id="bkTxt" aria-label="Backup text" placeholder="Paste a backup here" rows="3"></textarea><button id="bkGo" class="pri">Restore from backup</button></div>
+</section>
+<p class="mute" id="sync" style="margin-top:30px"></p>
+</main>
+<div id="toast" role="status" hidden></div>
+
+<script>
+{
+const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0'),key=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()),D=k=>{const [y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)};
+const add=(k,n)=>{const d=D(k);d.setDate(d.getDate()+n);return key(d)},dow=k=>D(k).getDay(),today=()=>key(new Date()),nowM=()=>{const d=new Date();return d.getHours()*60+d.getMinutes()};
+const week=k=>{const m=add(k,-((dow(k)+6)%7));return [...Array(7)].map((_,i)=>add(m,i))};
+const M=s=>{const [h,m]=String(s||'0:0').split(':').map(Number);return h*60+m},HM=m=>{m=((m%1440)+1440)%1440;return pad(Math.floor(m/60))+':'+pad(m%60)};
+const T=m=>{m=((m%1440)+1440)%1440;const h=Math.floor(m/60);return (h%12||12)+':'+pad(m%60)+(h<12?' AM':' PM')},L=m=>{m=Math.round(m);const h=Math.floor(m/60),r=m%60;return (h?h+'h':'')+(h&&r?' ':'')+(r||!h?r+'m':'')};
+const fd=(k,o)=>D(k).toLocaleDateString('en-US',o),clone=x=>JSON.parse(JSON.stringify(x)),uid=()=>Math.random().toString(36).slice(2,9);
+
+const DEF=()=>({ws:'08:00',out:'17:30',ls:'12:00',le:'13:00',wake:'06:00',wakeOff:'07:30',commute:45,routine:75,ideal:8,min:7,goal:150,kg:0,
+ acts:[{id:'walk',n:'Evening walk',to:60,back:0,d:30,met:4.8},{id:'lwalk',n:'Lunch walk',to:0,back:0,d:20,met:3.8,lunch:1},{id:'gym',n:'Gym',to:30,back:30,d:60,met:3.5},{id:'bad',n:'Badminton',to:30,back:45,d:90,met:5.5},{id:'soc',n:'Soccer',to:45,back:45,d:90,met:7}],
+ routines:[{from:today(),items:[{r:'r1',w:1,a:'gym',s:1080,d:60},{r:'r2',w:2,a:'lwalk',s:750,d:20},{r:'r3',w:3,a:'bad',s:1110,d:90},{r:'r4',w:4,a:'lwalk',s:750,d:20},{r:'r5',w:6,a:'soc',s:960,d:90}]}]});
+const FACTS={
+walk:['WHO says any amount of activity beats none. A 15-minute walk counts toward your week.','A brisk 30-minute walk burns about 145 kcal for a 60 kg person.','A short, easy walk after a meal helps keep your blood sugar steadier than sitting does.','Walking is the easiest plan to keep on an overtime day: no court, no booking, no travel.'],
+gym:['WHO recommends strength training on 2 or more days a week.','Lifting while you lose weight helps you keep muscle, so more of what you lose is fat.','A typical hour of lifting burns only about 210 kcal at 60 kg. Its big payoff is the muscle you keep.'],
+bad:['Social badminton burns about 330 kcal an hour for a 60 kg person.','In a study of about 80,000 British adults, people who played racket sports had a 47% lower risk of dying during the study. It shows a link, not proof of cause.','Playing with friends helps you show up. It is harder to cancel on people than on a treadmill.'],
+soc:['Casual soccer burns about 420 kcal an hour for a 60 kg person.','Soccer counts as vigorous activity. WHO\'s weekly minimum is 75 minutes of vigorous activity, about one good game.','Studies of recreational soccer found better fitness and lower blood pressure, even in beginners.'],
+any:['In a small study of 10 dieters, sleeping less cut the fat they lost by 55%, on the same calories. Your bedtime is part of the plan.','Evening exercise is fine for sleep. A review of 23 studies found only hard training in the last hour before bed may hurt it.','Adults need at least 7 hours of sleep a night, according to sleep experts and the CDC.','Overweight adults who slept about 1.2 hours more ate around 270 fewer kcal a day, without dieting.','New habits took a median of 66 days to feel automatic in one study, and people ranged from 18 to 254 days.','Missing one day did not derail habit building in that same study. Just do the next one.','Deciding the exact day, time and place makes you more likely to follow through. That is what this calendar is for.','Busy week? People who packed their activity into 1 or 2 days had heart benefits similar to those who spread it out.','Exercise alone usually gives modest weight loss. Paired with eating well it works better, and it helps keep the weight off.']};
+
+const WHY=['You don\'t need willpower for the whole workout. You only need enough to start.','Showing up tired still counts. Staying home waiting to feel ready doesn\'t.','Every time you show up, you prove to yourself that you are someone who does.','A slow walk beats the perfect workout you never did.','You won\'t always feel motivated. You can still put your shoes on.','Motivation often comes after you start, not before.','The hardest part is leaving the office and not going straight home.','One small session won\'t change your body. Showing up all year will.','You already made time for this. It\'s in your calendar, and you\'ll still sleep on time.','Don\'t think about the whole year. Just show up today.'];
+const PEP=[['Just put your shoes on','That is the only job right now. Once you are dressed and out the door, the rest is easier.'],['Go for 10 minutes','If you still want to stop after that, go home. You showed up, and that is the win.'],['Remember why you started','You wanted next year to be different. It gets different on evenings like this one.'],['Think about 9 PM','Picture yourself home, showered and glad you went. That is a couple of hours away.'],['You can do it badly','Walk slowly. Miss the shuttlecock. Lift light. Nobody is grading you, and it all counts.'],['Keep the promise small','You are not promising a perfect week. You are only showing up once, today.']];
+let pi=0,S=DEF(),days={},view=today(),mode='week',tab='plan',fi=0,fixList=[],col=null,loaded=false,saving=false,saveT=0,toastT=0;const dirty=new Set();
+try{const c=JSON.parse(localStorage.getItem('awp')||'null');if(c){S={...DEF(),...c.S};days=c.days||{}}}catch(e){}
+const cache=()=>{try{localStorage.setItem('awp',JSON.stringify({S,days}))}catch(e){}};
+const sync=t=>$('sync').textContent=t;
+function mark(id){dirty.add(id);cache();clearTimeout(saveT);saveT=setTimeout(flush,600)}
+async function flush(){if(!col||!loaded||saving)return;saving=true;let id;
+  try{while(dirty.size){id=[...dirty][0];dirty.delete(id);await col.doc(id).set(clone(id==='settings'?S:days[id.slice(2)]||{}))}sync('Saved. Your plan follows you across devices.')}
+  catch(e){dirty.add(id);sync('Could not sync just now. Your changes are kept on this device.');clearTimeout(saveT);saveT=setTimeout(flush,20000)}
+  saving=false}
+
+/* ---- data ---- */
+const act=id=>S.acts.find(a=>a.id===id)||{id,n:'Removed activity',to:30,back:30,d:60,met:4};
+const rout=k=>S.routines.filter(v=>v.from<=k).sort((a,b)=>a.from<b.from?1:-1)[0]?.items||[];
+const items=k=>(days[k]?.items||rout(k).filter(r=>r.w===dow(k)).map(r=>({id:r.r,r:r.r,a:r.a,s:r.s,d:r.d}))).slice().sort((a,b)=>a.s-b.s);
+const edit=(k,fn)=>{const d=days[k]||(days[k]={});d.items=clone(items(k));fn(d.items,d);mark('d-'+k);render()};
+const work=k=>dow(k)>0&&dow(k)<6&&!days[k]?.off,outAt=k=>days[k]?.out??M(S.out),wakeAt=k=>M(work(k)?S.wake:S.wakeOff);
+function routineEdit(k,fn){if(!S.routines.some(v=>v.from===k))S.routines.push({from:k,items:clone(rout(k))});S.routines.filter(v=>v.from>=k).forEach(v=>fn(v));mark('settings')}
+
+/* ---- the sleep check ---- */
+function check(k,list){
+  const W=work(k),out=outAt(k),ws=M(S.ws),ls=M(S.ls),le=M(S.le),wk=wakeAt(k),res=[];let last=0,eve=false;
+  for(const it of list.filter(i=>i.st!=='skip').sort((a,b)=>a.s-b.s)){
+    const a=act(it.a),e=it.s+it.d,lunch=W&&it.s>=ls&&e<=le,late=W&&!lunch&&it.s>=ls,to=lunch?0:late&&!eve?a.to:a.back,back=lunch?0:a.back,x={it,a,e,to,back,lunch,late,from:it.s-to,home:e+back,bad:''};
+    if(W&&!lunch&&!late&&x.home>ws-S.commute)x.bad=it.s<ws?'This runs into your trip to work.':'This is during work hours.';
+    else if(late&&!eve&&x.from<out)x.bad=`Work ends at ${T(out)}, so the earliest you can start is ${T(out+a.to)}.`;
+    else if(x.from<wk)x.bad=`You would have to leave before your ${T(wk)} wake-up.`;
+    else if(x.from<last)x.bad='This overlaps the activity before it.';
+    last=Math.max(last,x.home);if(late)eve=true;res.push(x)}
+  const end=res.filter(x=>!x.lunch).pop(),home=Math.max(W?out+(eve?0:S.commute):0,end&&(!W||eve)?end.home:0);
+  const ready=home?home+S.routine:0,wake=1440+wakeAt(add(k,1)),bed=Math.max(ready,wake-S.ideal*60),sleep=Math.max(0,wake-bed);
+  return {res,home,ready,bed,wake,sleep,lv:sleep>=S.ideal*60?'ok':sleep>=S.min*60?'mid':'bad'}}
+function earliest(k,a,others){
+  const W=work(k),up=m=>Math.ceil(m/15)*15,n=k===today()?nowM():0;
+  if(a.lunch&&W){const s=Math.max(up(M(S.ls)+30),up(n));return s+10<=M(S.le)?s:null}
+  const c=check(k,others),ev=c.res.filter(x=>W?x.late:true).pop();
+  let s=W?outAt(k)+a.to:wakeAt(k)+60+a.back;if(ev)s=Math.max(s,ev.home+a.back);if(n)s=Math.max(s,n+(W&&!ev&&n<outAt(k)+S.commute?a.to:a.back));
+  return up(s)}
+function tryFit(k,a,d,others=items(k)){
+  const s=earliest(k,a,others);if(s===null)return null;
+  for(let x=a.lunch&&work(k)?Math.min(d,M(S.le)-s):d;x>=Math.min(d,15);x-=15){const it={a:a.id,s,d:x},c=check(k,[...others,it]),me=c.res.find(r=>r.it===it);if(!me.bad&&c.lv!=='bad')return {s,d:x,c,me}}
+  return {s,no:1}}
+function fixes(k,it){
+  const oth=items(k).filter(i=>i.id!==it.id),a=act(it.a),out=[],f=tryFit(k,a,it.d,oth),put=(t,p)=>out.push({t,go:()=>edit(k,l=>Object.assign(l.find(i=>i.id===it.id),p))});
+  if(f&&!f.no)put(`${T(f.s)} for ${L(f.d)}`,{s:f.s,d:f.d});
+  if(it.a!=='walk'&&S.acts.some(x=>x.id==='walk')){const w=tryFit(k,act('walk'),30,oth);if(w&&!w.no)put(`${act('walk').n}, ${L(w.d)} at ${T(w.s)}`,{a:'walk',s:w.s,d:w.d})}
+  for(let i=1;i<7;i++){const n=add(k,i);if(items(n).length)continue;const g=tryFit(n,a,it.d,[]);if(g&&!g.no&&g.d===it.d){out.push({t:`Move to ${fd(n,{weekday:'long'})} ${T(g.s)}`,go:()=>{edit(k,l=>l.splice(l.findIndex(i=>i.id===it.id),1));edit(n,l=>l.push({id:uid(),a:it.a,s:g.s,d:it.d}))}});break}}
+  return out}
+
+/* ---- calendar ---- */
+const A0=300,A1=1440,pc=m=>Math.max(0,Math.min(100,(m-A0)/(A1-A0)*100)),seg=(c,a,b)=>b>a&&pc(b)>pc(a)?`<i class="${c}" style="left:${pc(a)}%;width:${pc(b)-pc(a)}%"></i>`:'';
+function laneBar(k,c){const W=work(k),o=outAt(k);let h=seg('k-zz',0,wakeAt(k));
+  if(W){h+=seg('k-go',M(S.ws)-S.commute,M(S.ws))+seg('k-work',M(S.ws),o);if(!c.res.some(x=>x.late))h+=seg('k-go',o,o+S.commute)}
+  for(const x of c.res)h+=seg('k-go',x.from,x.it.s)+seg('k-act',x.it.s,x.e)+seg('k-go',x.e,x.home);
+  if(c.ready)h+=seg('k-home',c.home,c.ready);return h+seg('k-zz',c.bed,1440)}
+function renderCal(){
+  $('mode').textContent=mode==='week'?'Month':'Week';
+  if(mode==='week'){const w=week(view);$('range').textContent=fd(w[0],{month:'short',day:'numeric'})+' to '+fd(w[6],{month:'short',day:'numeric'});
+    $('cal').innerHTML='<div class="lanes">'+w.map(k=>{const c=check(k,items(k)),bad=c.lv==='bad'||c.res.some(x=>x.bad),t=items(k).filter(i=>i.st!=='skip').map(i=>esc(act(i.a).n)+(i.st==='done'?' ✓':' '+T(i.s))).join(', ')||(work(k)?'Rest evening':'Rest day');
+      return `<button class="lane" data-k="${k}" aria-pressed="${k===view}"><span class="d">${k===today()?'Today':fd(k,{weekday:'short'})}<b class="num">${D(k).getDate()}</b></span><span><span class="t" style="display:block">${t}</span><span class="bar">${laneBar(k,c)}</span></span><span class="s ${bad?'late':''}"><b class="num">${L(c.sleep)}</b>${c.lv!=='bad'&&bad?'clash':'sleep'}</span></button>`}).join('')+
+     `</div><div class="axis"><span></span><div>${[6,9,12,15,18,21].map(h=>`<span style="left:${pc(h*60)}%">${h%12||12}${h<12?'am':'pm'}</span>`).join('')}</div></div><div class="key"><span><i class="k-work"></i>Work</span><span><i class="k-go"></i>Travel</span><span><i class="k-act"></i>Activity</span><span><i class="k-home"></i>Dinner, shower, unwind</span><span><i class="k-zz"></i>Sleep</span></div>`}
+  else{const f=D(view),n=new Date(f.getFullYear(),f.getMonth()+1,0).getDate(),one=key(new Date(f.getFullYear(),f.getMonth(),1));$('range').textContent=fd(view,{month:'long',year:'numeric'});
+    $('cal').innerHTML='<div class="month">'+['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(x=>`<span class="h">${x}</span>`).join('')+'<span></span>'.repeat((dow(one)+6)%7)+[...Array(n)].map((_,i)=>{const k=add(one,i),l=items(k).filter(x=>x.st!=='skip');return `<button data-k="${k}" class="${k===today()?'now':''}" aria-pressed="${k===view}" aria-label="${fd(k,{month:'long',day:'numeric'})}: ${l.map(x=>esc(act(x.a).n)).join(', ')||'rest'}"><b class="num">${i+1}</b>${l.map(x=>`<span class="c ${x.st==='done'?'done':''}">${x.st==='done'?'✓ ':''}${esc(act(x.a).n)}</span>`).join('')}</button>`}).join('')+'<span></span>'.repeat((7-((dow(one)+6)%7+n)%7)%7)+'</div><div class="key" style="padding-left:0"><span><i class="k-act"></i>Planned</span><span><i style="background:var(--track)"></i>Done</span></div>'}}
+
+/* ---- day plan ---- */
+const kcal=(a,d)=>S.kg?` About ${Math.round(a.met*S.kg*d/60/10)*10} kcal.`:'';
+function gcal(k,x){const st=m=>key(new Date(D(k).getFullYear(),D(k).getMonth(),D(k).getDate()+Math.floor(m/1440))).replace(/-/g,'')+'T'+HM(m).replace(':','')+'00';
+  return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(x.a.n)+'&dates='+st(x.it.s)+'/'+st(x.e)+'&details='+encodeURIComponent(`Leave at ${T(x.from)}. Home by ${T(x.home)}.`)+(x.it.r?'&recur='+encodeURIComponent('RRULE:FREQ=WEEKLY'):'')}
+function renderPlan(){
+  const k=view,l=items(k),c=check(k,l),W=work(k),wd=fd(k,{weekday:'long'}),names=[...new Set(c.res.map(x=>x.a.n))].join(' and '),clash=c.res.find(x=>x.bad);fixList=[];
+  $('dTitle').textContent=(k===today()?'Today, ':'')+fd(k,{weekday:'long',month:'long',day:'numeric'});
+  $('verdict').className='verdict '+(clash?'bad':c.lv);
+  $('verdict').textContent=clash?`${clash.a.n} does not fit yet. ${clash.bad}`:c.lv==='bad'?`Too late: you would be in bed at ${T(c.bed)} with only ${L(c.sleep)} of sleep.`:`${names?names+(c.res.length>1&&names.includes(' and ')?' fit. ':' fits. '):'Nothing planned. '}In bed by ${T(c.bed)} gives you ${L(c.sleep)} of sleep.`;
+  const o=outAt(k);$('outBox').hidden=dow(k)%6===0;
+  $('outs').innerHTML=[1020,1050,1110,1170].map(m=>`<button data-out="${m}" class="${W&&o===m?'pri':''}" aria-pressed="${W&&o===m}">${T(m)}</button>`).join('')+`<input type="time" id="outT" aria-label="Other time" value="${HM(o)}" style="width:136px"><button data-off="1" class="${W?'':'pri'}" aria-pressed="${!W}">Day off</button>`;
+  const rows=[[wakeAt(k),'Wake up']];if(W){rows.push([M(S.ws),'Work starts'],[o,'Out of work'])}
+  for(const x of c.res){if(x.to&&!(x.late&&x.from===o))rows.push([x.from,'Leave for '+esc(x.a.n.toLowerCase())]);}
+  if(c.home)rows.push([c.home,'Home: dinner, shower, unwind']);rows.push([c.bed,'In bed, '+L(c.sleep)+' until '+T(c.wake)]);
+  const all=rows.map(([m,t])=>({m,h:`<li><span class="num">${T(m)}</span><span>${t}</span></li>`}));
+  const tail=c.lv==='bad'&&!clash?c.res.filter(x=>!x.lunch).pop():null;
+  for(const it of l){const x=c.res.find(r=>r.it.id===it.id),a=act(it.a),ds=[...new Set([15,20,30,45,60,75,90,120,150,180,it.d])].sort((p,q)=>p-q);let w='';
+    if(x&&it.st!=='done'&&(x.bad||x===tail)){const f=fixes(k,it);w=`<div class="warn"><b>${esc(x.bad||'This leaves too little sleep.')}</b>${f.length?`<div class="row">${f.map(q=>`<button data-fix="${fixList.push(q)-1}">${esc(q.t)}</button>`).join('')}</div>`:'<p>Best to skip it tonight and protect your sleep.</p>'}</div>`}
+    const rt=it.r&&rout(k).find(r=>r.r===it.r);
+    all.push({m:it.s+.1,h:`<li class="a"><span class="num">${T(it.s)}</span><div><h3>${esc(a.n)}${it.st==='done'?' ✓':it.st==='skip'?' (skipped)':''}</h3><p class="mute">Until ${T(it.s+it.d)}${x&&x.back?', home by '+T(x.home):''}.${kcal(a,it.d)}${it.r?' Every '+wd+'.':''}</p>
+     <div class="row"><button class="${it.st==='done'?'done':'pri'}" data-st="done" data-i="${esc(it.id)}">${it.st==='done'?'Done':'Mark done'}</button><button data-st="skip" data-i="${esc(it.id)}">${it.st==='skip'?'Unskip':'Skip'}</button><button data-rm="${esc(it.id)}">Remove</button></div>
+     <div class="row"><input type="time" data-s="${esc(it.id)}" aria-label="Start time" value="${HM(it.s)}"><select data-d="${esc(it.id)}" aria-label="How long">${ds.map(d=>`<option value="${d}" ${d===it.d?'selected':''}>${L(d)}</option>`).join('')}</select></div>
+     <div class="row">${rt&&(rt.s!==it.s||rt.d!==it.d||rt.a!==it.a)?`<button data-rs="${esc(it.id)}">Use this every ${wd}</button>`:''}<button data-rep="${esc(it.id)}">${it.r?'Stop repeating':'Repeat every '+wd}</button>${x?`<a class="gc" href="${esc(gcal(k,x))}" target="_blank" rel="noopener">Add to Google Calendar</a>`:''}</div>${w}</div></li>`})}
+  $('steps').innerHTML=all.sort((a,b)=>a.m-b.m).map(x=>x.h).join('');
+  const past=k<today();$('fitH').textContent=past?'Log something you did':k===today()?'What still fits today':'What still fits on '+wd;
+  $('fitSub').textContent=past?'Adds it to this day as done.':`Checked against your work, travel and at least ${S.min} hours of sleep.`;
+  $('fit').innerHTML=S.acts.filter(a=>!a.lunch||W).map(a=>{if(past)return `<div class="opt"><b>${esc(a.n)}</b><button data-log="${esc(a.id)}" aria-label="Log ${esc(a.n)}">Log ${L(a.d)}</button></div>`;
+    const f=tryFit(k,a,a.d);return !f||f.no?`<div class="opt"><div><b>${esc(a.n)}</b><p class="bad">${f?'No room without cutting your sleep':'Lunch break is over'}</p></div></div>`:`<div class="opt"><div><b>${esc(a.n)}, ${L(f.d)}</b>${f.d<a.d?' <span class="mid">shorter</span>':''}<p class="mute">${T(f.s)} to ${T(f.s+f.d)}${f.me.lunch?', on your lunch break':', home '+T(f.me.home)}. <span class="${f.c.lv}">${L(f.c.sleep)} sleep</span></p></div><button class="pri" data-add="${esc(a.id)}" data-s0="${f.s}" data-d0="${f.d}" aria-label="Add ${esc(a.n)}">Add</button></div>`}).join('');
+  $('slept').innerHTML=[['5','Under 6h'],['6','6h'],['7','7h'],['8','8h or more']].map(([v,t])=>`<button data-sl="${v}" class="${days[k]?.sl===+v?'pri':''}" aria-pressed="${days[k]?.sl===+v}">${t}</button>`).join('');
+  const nx=k===today()&&l.some(i=>!i.st);$('lazy').hidden=!nx;if(!nx)$('pep').hidden=true;$('lazy').setAttribute('aria-expanded',!$('pep').hidden);if(!$('pep').hidden)pep();
+  $('fact').textContent=pick(l.find(i=>i.st!=='skip')?.a,D(k).getDate()+fi)}
+function tenMin(){const k=today(),it=items(k).filter(i=>!i.st).pop();if(!it)return null;const oth=items(k).filter(i=>i.id!==it.id),a=act(it.a).lunch?act(it.a):S.acts.find(x=>x.id==='walk');let f=a&&tryFit(k,a,10,oth);if((!f||f.no)&&a?.lunch){const w=S.acts.find(x=>x.id==='walk');f=w&&tryFit(k,w,10,oth);return f&&!f.no?{it,a:w,f}:null}return f&&!f.no?{it,a,f}:null}
+function pep(){$('pepH').textContent=PEP[pi%PEP.length][0];$('pepT').textContent=PEP[pi%PEP.length][1]+(days[today()]?.sl===5?' But you slept under 6 hours, so if you are truly worn out, resting tonight is a good choice too.':'');$('pepTen').hidden=!tenMin()}
+const pool=a=>[...(FACTS[a==='lwalk'?'walk':a]||[]),...FACTS.any],pick=(a,i)=>{const p=pool(a);return p[i%p.length]};
+function toast(h,t,undo){const el=$('toast');el.replaceChildren();const b=document.createElement('h3'),p=document.createElement('p');b.textContent=h;p.textContent=t;el.append(b,p);if(undo){const u=document.createElement('button');u.textContent='Undo';u.onclick=()=>{undo();el.hidden=true};el.append(u)}el.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>el.hidden=true,9000)}
+const factFor=a=>{const p=FACTS[a==='lwalk'?'walk':a]||FACTS.any;return 'Did you know? '+p[Math.floor(Math.random()*p.length)]};
+
+/* ---- progress ---- */
+const doneMin=ks=>ks.reduce((t,k)=>t+(days[k]?.items||[]).reduce((a,i)=>a+(i.st==='done'?i.d:0),0),0);
+function renderProg(){
+  const t=today(),w=week(t),m=doneMin(w),left=S.goal-m,y=t.slice(0,4),dk=Object.keys(days).filter(k=>k.startsWith(y));let st=m>=S.goal?1:0;for(let i=1;i<200&&doneMin(week(add(t,-7*i)))>=S.goal;i++)st++;
+  const ses=dk.flatMap(k=>(days[k].items||[]).filter(i=>i.st==='done')),sl=w.map(k=>days[k]?.sl).filter(Boolean);
+  $('pH').textContent=left<=0?`Goal reached: ${m} active minutes this week`:m?`${left} more minutes to reach your week's goal`:'Mark your first activity done to start the week';
+  $('tiles').innerHTML=[[m+' / '+S.goal,'active minutes this week'],[st,'weeks in a row on goal'],[ses.length,'activities done in '+y],[sl.length?sl.filter(x=>x>=7).length+' / '+sl.length:'0','logged nights with 7h or more this week']].map(([a,b])=>`<div><span class="num">${a}</span><span class="mute">${b}</span></div>`).join('');
+  const ws=[...Array(8)].map((_,i)=>week(add(t,-7*(7-i)))).map(x=>[x[0],doneMin(x)]),mx=Math.max(S.goal*1.25,...ws.map(x=>x[1]));
+  $('goalNote').textContent=`The line is your goal of ${S.goal} minutes. WHO recommends 150 to 300 minutes of moderate activity a week.`;
+  $('weeks').innerHTML=ws.map(([k,v])=>`<div class="wk"><span>${fd(k,{month:'short',day:'numeric'})}</span><span class="tr"><i style="width:${v/mx*100}%"></i><u style="left:${S.goal/mx*100}%"></u></span><span>${v} min</span></div>`).join('');
+  $('byH').textContent='By activity in '+y;const by=S.acts.map(a=>[a.n,ses.filter(i=>i.a===a.id)]).sort((a,b)=>b[1].length-a[1].length);
+  $('by').innerHTML=by.map(([n,l])=>`<div class="f"><b>${esc(n)}</b><span style="text-align:right">${l.length} ${l.length===1?'time':'times'}, ${L(l.reduce((a,i)=>a+i.d,0))}</span></div>`).join('')}
+
+/* ---- settings ---- */
+const F=[['wake','Wake up on work days','time'],['wakeOff','Wake up on days off','time'],['ws','Work starts','time'],['out','Work usually ends','time'],['ls','Lunch break starts','time'],['le','Lunch break ends','time'],['commute','Work to home (minutes)',0,240],['routine','Dinner, shower and unwind before bed (minutes)',0,300],['ideal','Sleep I want (hours)',5,12],['min','Least sleep I accept (hours)',5,12],['goal','Weekly goal (active minutes)',10,2000],['kg','Weight in kg, to estimate calories (optional)',0,300]];
+function renderSet(){
+  $('fields').innerHTML=F.map(([k,t,ty])=>`<div class="f"><label for="f-${k}">${t}</label><input id="f-${k}" data-f="${k}" ${ty==='time'?'type="time"':'type="number" inputmode="decimal" step="any"'} value="${esc(S[k]||(k==='kg'?'':S[k]))}"></div>`).join('');
+  $('acts').innerHTML=S.acts.map((a,i)=>`<div class="ac"><div class="row" style="flex-wrap:nowrap"><input class="nm" id="n${i}" data-a="${i}" data-p="n" aria-label="Activity name" value="${esc(a.n)}" maxlength="30"><button class="x" data-ax="${i}">Remove</button></div><div class="g">${[['to','Get there (min)'],['d','How long (min)'],['back','Get home (min)']].map(([p,t])=>`<label>${t}<input type="number" inputmode="numeric" id="${p}${i}" data-a="${i}" data-p="${p}" value="${esc(a[p])}"></label>`).join('')}</div></div>`).join('')}
+
+function render(){const td=D(today());$('why').textContent=WHY[Math.round(Date.UTC(td.getFullYear(),td.getMonth(),td.getDate())/864e5)%WHY.length];renderCal();document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===tab));['plan','prog','set'].forEach(s=>$(s).hidden=s!==tab);({plan:renderPlan,prog:renderProg,set:renderSet})[tab]()}
+
+/* ---- events ---- */
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const q=b.dataset,k=view;
+  if(q.k){view=q.k;fi=0;tab='plan';render()}
+  else if(q.tab){tab=q.tab;render()}
+  else if(q.out||q.off){const d=days[k]||(days[k]={});if(q.off)d.off=!d.off;else{d.out=+q.out;d.off=false}mark('d-'+k);render()}
+  else if(q.add){edit(k,l=>l.push({id:uid(),a:q.add,s:+q.s0,d:+q.d0}));toast(act(q.add).n+' added',factFor(q.add))}
+  else if(q.log){const a=act(q.log);edit(k,l=>l.push({id:uid(),a:a.id,s:work(k)?a.lunch?M(S.ls)+30:Math.ceil((outAt(k)+a.to)/15)*15:960,d:a.d,st:'done'}));toast(a.n+' logged',factFor(a.id))}
+  else if(q.st){let on,a;edit(k,l=>{const i=l.find(x=>x.id===q.i);i.st=i.st===q.st?'':q.st;on=i.st;a=i.a});if(on==='done')toast('Nice work, '+act(a).n.toLowerCase()+' done',factFor(a));else if(on==='skip')toast('Skipped','Missing one day does not break a habit. Just do the next one.')}
+  else if(q.rm){const old=days[k]?clone(days[k]):null;edit(k,l=>l.splice(l.findIndex(i=>i.id===q.rm),1));toast('Removed','Only from this day.',()=>{days[k]=old||{};mark('d-'+k);render()})}
+  else if(q.fix)fixList[+q.fix].go();
+  else if(q.rs)edit(k,l=>{const i=l.find(x=>x.id===q.rs);routineEdit(k,v=>{const r=v.items.find(x=>x.r===i.r);if(r)Object.assign(r,{s:i.s,d:i.d,a:i.a})});Object.keys(days).filter(x=>x>k&&days[x].items).forEach(x=>{const j=days[x].items.find(y=>y.r===i.r&&!y.st);if(j){Object.assign(j,{s:i.s,d:i.d,a:i.a});mark('d-'+x)}})});
+  else if(q.rep)edit(k,l=>{const i=l.find(x=>x.id===q.rep),fut=Object.keys(days).filter(x=>x>k&&days[x].items);
+    if(i.r){const r=i.r;delete i.r;routineEdit(add(k,1),v=>v.items=v.items.filter(x=>x.r!==r));fut.forEach(x=>{days[x].items=days[x].items.filter(y=>y.r!==r||y.st);mark('d-'+x)})}
+    else{i.r=uid();routineEdit(k,v=>v.items.push({r:i.r,w:dow(k),a:i.a,s:i.s,d:i.d}));fut.filter(x=>dow(x)===dow(k)).forEach(x=>{days[x].items.push({id:i.r,r:i.r,a:i.a,s:i.s,d:i.d});mark('d-'+x)})}});
+  else if(q.sl){const d=days[k]||(days[k]={});d.sl=d.sl===+q.sl?0:+q.sl;mark('d-'+k);render()}
+  else if(q.ax){const i=+q.ax,a=S.acts[i],old=clone(S);S.acts.splice(i,1);routineEdit(today(),v=>v.items=v.items.filter(x=>x.a!==a.id));render();toast(a.n+' removed','It is also off your weekly plan.',()=>{S=old;mark('settings');render()})}});
+document.addEventListener('change',e=>{const el=e.target,q=el.dataset,k=view;
+  if(el.id==='outT'&&el.value){const d=days[k]||(days[k]={});d.out=M(el.value);d.off=false;mark('d-'+k);render()}
+  else if(q.s&&el.value)edit(k,l=>l.find(i=>i.id===q.s).s=M(el.value));
+  else if(q.d)edit(k,l=>l.find(i=>i.id===q.d).d=+el.value);
+  else if(q.f){const f=F.find(x=>x[0]===q.f);if(f[2]==='time'){if(el.value)S[q.f]=el.value}else if(el.value!==''||q.f==='kg')S[q.f]=Math.max(f[2],Math.min(f[3],q.f==='commute'||q.f==='routine'||q.f==='goal'?Math.round(+el.value):+el.value||0));
+    if(S.min>S.ideal)S[q.f==='min'?'ideal':'min']=S[q.f];el.value=S[q.f]||(q.f==='kg'?'':S[q.f]);$('f-min').value=S.min;$('f-ideal').value=S.ideal;mark('settings');renderCal()}
+  else if(q.a){const a=S.acts[+q.a];if(q.p==='n')a.n=el.value.trim()||a.n;else a[q.p]=Math.max(q.p==='d'?10:0,Math.min(300,Math.round(+el.value||0)));el.value=a[q.p];mark('settings');renderCal()}});
+const step=n=>{if(mode==='week')view=add(view,7*n);else{const d=D(view);view=key(new Date(d.getFullYear(),d.getMonth()+n,1))}fi=0;render()};
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);$('now').onclick=()=>{view=today();fi=0;render()};$('mode').onclick=()=>{mode=mode==='week'?'month':'week';render()};
+$('moreFact').onclick=()=>{fi++;$('fact').textContent=pick(items(view).find(i=>i.st!=='skip')?.a,D(view).getDate()+fi)};
+$('lazy').onclick=()=>{$('pep').hidden=!$('pep').hidden;if(!$('pep').hidden)pi=Math.floor(Math.random()*PEP.length);render()};
+$('pepMore').onclick=()=>{pi++;pep()};$('pepGo').onclick=()=>{$('pep').hidden=true;render();toast('That\'s it. Go.','Come back and mark it done. You will like how that feels.')};
+$('pepTen').onclick=()=>{const t=tenMin(),k=today();if(!t)return;const old=days[k]?clone(days[k]):null;$('pep').hidden=true;edit(k,l=>Object.assign(l.find(i=>i.id===t.it.id),{a:t.a.id,s:t.f.s,d:10}));toast('10 minutes is enough',`${t.a.n} at ${T(t.f.s)}, just for today. You are still showing up.`,()=>{if(old)days[k]=old;else days[k]={};mark('d-'+k);render()})};
+$('addAct').onclick=()=>{S.acts.push({id:uid(),n:'New activity',to:30,back:30,d:60,met:4});mark('settings');render();const n=$('n'+(S.acts.length-1));n.focus();n.select()};
+const dump=()=>JSON.stringify({app:'after-work-planner',S,days});
+function restore(t){let c;try{c=JSON.parse(t)}catch(e){}
+  if(c?.app!=='after-work-planner'||!Array.isArray(c.S?.acts)||!Array.isArray(c.S?.routines)||!c.days||typeof c.days!=='object'){toast('That backup did not work','Copy the whole backup from your other planner and try again.');return}
+  const oS=clone(S),oD=clone(days),put=(a,b)=>{const ks=new Set([...Object.keys(days),...Object.keys(b)]);S=a;days=b;ks.forEach(k=>{if(!days[k])days[k]={};dirty.add('d-'+k)});mark('settings');render()};
+  put({...DEF(),...c.S},c.days);$('bkTxt').value='';toast('Backup restored','Your plan, settings and progress are here now.',()=>put(oS,oD))}
+$('bkCopy').onclick=async()=>{try{await navigator.clipboard.writeText(dump());toast('Backup copied','Paste it into the planner on your other phone.')}catch(e){$('bkTxt').value=dump();$('bkTxt').select();toast('Copy it by hand','The backup is selected in the box. Copy it from there.')}};
+$('bkDl').hidden=!!window.claude?.use;$('bkDl').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([dump()],{type:'application/json'}));a.download='just-show-up-backup-'+today()+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
+$('bkFile').onchange=async e=>{const f=e.target.files[0];if(f)restore(await f.text());e.target.value=''};$('bkGo').onclick=()=>restore($('bkTxt').value);
+let seen=today();const tick=()=>{if(today()!==seen){if(view===seen)view=today();seen=today()}if(tab==='plan'&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName))render()};setInterval(tick,300000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});
+
+render();sync('Version 1.0.0. Saved on this device, works offline.');
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+navigator.storage?.persist?.().catch(()=>{});
+(async()=>{if(!window.claude?.use)return;let db=null,id=null;try{db=await window.claude.use('db');const u=await window.claude.use('user');id=u?await u.id():null}catch(e){}
+  if(!db||!id)return;col=db.collection('data/users/'+id);sync('Loading your saved plan…');const tm=setTimeout(()=>sync('Cannot reach your saved plan yet. Showing this device\'s copy.'),10000);
+  col.onSnapshot(s=>{for(const d of s.docs){if(dirty.has(d.id))continue;const v=clone(d.data()||{});if(d.id==='settings')S={...DEF(),...v};else if(d.id.startsWith('d-'))days[d.id.slice(2)]=v}
+    if(!s.metadata.fromCache&&!loaded){clearTimeout(tm);loaded=true;if(s.empty){dirty.add('settings');Object.keys(days).forEach(k=>dirty.add('d-'+k))}sync('Saved. Your plan follows you across devices.');flush()}
+    cache();if(!/INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName))render()},()=>{clearTimeout(tm);col=null;sync('Sync stopped. Saving on this device only.')})})();
+}
+</script>
+</body></html>
